@@ -8,8 +8,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 
 add_executable(xengine
-src/main.cpp 
-src/engine/core/game.cpp
+main.cpp 
+src/engine/core/game_app.cpp
 src/engine/core/time.cpp
 src/engine/resource/texture_manager.cpp
 src/engine/resource/font_manager.cpp
@@ -26,7 +26,11 @@ src/engine/component/transform_component.cpp
 src/game/scene/game_scene.cpp
 src/engine/scene/scene_manager.cpp
 src/engine/scene/scene.cpp
+src/engine/scene/level_loader.cpp
+src/engine/component/tilelayer_component.cpp
+src/engine/component/parallax_component.cpp
 )
+#add_executable(xengine main2.cpp)
 # 指定目标的头文件目录
 target_include_directories(xengine PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
