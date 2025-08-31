@@ -13,6 +13,7 @@ namespace game::scene {
  * @brief 主要的游戏场景，包含玩家、敌人、关卡元素等。
  */
 class GameScene final: public engine::scene::Scene {
+    engine::object::GameObject* test_object_ = nullptr; ///< @brief 测试对象
 
 public:
     GameScene(std::string name, engine::core::Context& context, engine::scene::SceneManager& scene_manager);
@@ -28,6 +29,7 @@ private:
     // 测试函数
     void createTestObject();
     void testCamera();
+    void testObject();
 };
 
 } // namespace game::scene

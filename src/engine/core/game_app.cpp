@@ -7,6 +7,7 @@
 #include "../input/input_manager.h"
 #include "config.h"
 #include "../scene/scene_manager.h"
+#include "../physics/physics_engine.h"
 #include "../../game/scene/game_scene.h"
 #include <SDL3/SDL.h>
 #include <spdlog/spdlog.h>
@@ -50,6 +51,7 @@ bool GameApp::init() {
     if (!initTime()) return false;
     if (!initResourceManager()) return false;
     if (!initRenderer()) return false;
+    if(!initPhysicsEngine()) return false;
     if (!initCamera()) return false;
     if (!initInputManager()) return false;
 
@@ -208,10 +210,21 @@ bool GameApp::initInputManager()
     return true;
 }
 
+bool GameApp::initPhysicsEngine()
+{
+    try{
+        physics_engine_ = std::make_unique<engine::physics::PhysicsEngine>();
+    }catch(const std::exception& e){
+        spdlog::error("初始化物理引擎失败: {}", e.what());
+        return false;
+    }
+    return true;
+}
+
 bool GameApp::initContext()
 {
     try {
-        context_ = std::make_unique<engine::core::Context>(*input_manager_, *renderer_, *camera_, *resource_manager_);
+        context_ = std::make_unique<engine::core::Context>(*input_manager_, *renderer_, *camera_, *resource_manager_,*physics_engine_);
     } catch (const std::exception& e) {
         spdlog::error("初始化上下文失败: {}", e.what());
         return false;
