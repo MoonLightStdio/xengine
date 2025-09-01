@@ -31,6 +31,8 @@ src/engine/component/tilelayer_component.cpp
 src/engine/component/parallax_component.cpp
 src/engine/component/physics_component.cpp
 src/engine/physics/physics_engine.cpp
+src/engine/physics/collision.cpp
+src/engine/component/collider_component.cpp
 )
 #add_executable(xengine main2.cpp)
 # 指定目标的头文件目录
