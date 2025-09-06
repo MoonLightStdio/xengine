@@ -6,7 +6,6 @@ project(xengine VERSION 0.1.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-
 add_executable(xengine
 main.cpp 
 src/engine/core/game_app.cpp
@@ -50,3 +49,4 @@ ${CMAKE_CURRENT_SOURCE_DIR}/lib/SDL3_image.lib
 ${CMAKE_CURRENT_SOURCE_DIR}/lib/SDL3_ttf.lib
 ${CMAKE_CURRENT_SOURCE_DIR}/lib/SDL3.lib
 )
+target_compile_options(xengine PRIVATE /std:c++20)

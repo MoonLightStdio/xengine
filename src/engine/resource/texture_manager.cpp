@@ -13,13 +13,7 @@ TextureManager::TextureManager(SDL_Renderer* renderer) : renderer_(renderer) {
     spdlog::trace("TextureManager 构造成功。");
 }
 
-TextureManager::~TextureManager()
-{
-    clearTextures();
-}
-
-SDL_Texture *TextureManager::loadTexture(const std::string &file_path)
-{
+SDL_Texture* TextureManager::loadTexture(const std::string& file_path) {
     // 检查是否已加载
     auto it = textures_.find(file_path);
     if (it != textures_.end()) {

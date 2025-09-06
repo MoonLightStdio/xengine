@@ -45,7 +45,6 @@ public:
     TextureManager& operator=(const TextureManager&) = delete;
     TextureManager(TextureManager&&) = delete;
     TextureManager& operator=(TextureManager&&) = delete;
-    ~TextureManager();
 
 private: // 仅供 ResourceManager 访问的方法
 

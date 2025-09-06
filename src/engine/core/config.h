@@ -2,7 +2,8 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
-#include "json.hpp"
+#include <json.hpp>    // nlohmann_json 提供的前向声明
+
 namespace engine::core {
 
 /**

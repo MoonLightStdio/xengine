@@ -18,7 +18,7 @@ namespace engine::input {
 class InputManager;
 }
 
-namespace engine::physics{
+namespace engine::physics {
 class PhysicsEngine;
 }
 
