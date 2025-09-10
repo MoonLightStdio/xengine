@@ -1,7 +1,7 @@
 #pragma once
 #include "../../engine/scene/scene.h"
 #include <memory>
-
+#include "../../io/login.h"
 // 前置声明
 namespace engine::object {
     class GameObject;
@@ -14,6 +14,8 @@ namespace game::scene {
  */
 class GameScene final: public engine::scene::Scene {
     engine::object::GameObject* player_ = nullptr;  ///< @brief 保存玩家对象的指针，方便访问
+    io::login::Login* login_ = nullptr;
+    std::vector<engine::object::GameObject*> comp_;
 
 public:
     GameScene(std::string name, engine::core::Context& context, engine::scene::SceneManager& scene_manager);

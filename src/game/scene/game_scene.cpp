@@ -12,7 +12,7 @@
 #include "../../engine/render/camera.h"
 #include <spdlog/spdlog.h>
 #include <SDL3/SDL_rect.h>
-
+#include "../../io/login.h"
 namespace game::scene {
 
 // 构造函数：调用基类构造函数
@@ -22,6 +22,7 @@ GameScene::GameScene(std::string name, engine::core::Context& context, engine::s
 }
 
 void GameScene::init() {
+    login_ = new io::login::Login();
     // 加载关卡（level_loader通常加载完成后即可销毁，因此不存为成员变量）
     engine::scene::LevelLoader level_loader;
     level_loader.loadLevel("assets/maps/level1.tmj", *this);
@@ -107,6 +108,22 @@ void GameScene::TestPlayer()
     if (input_manager.isActionPressed("jump")) {
         pc->velocity_.y = -400.0f;
     }
+    
+    auto* trans = player_->getComponent<engine::component::TransformComponent>();
+    glm::vec2 pos = trans->getPosition();
+    for(int i=0;i<login_->getOtherPlayer();i++){ ///弹出之前的对象
+        game_objects_.pop_back();
+    }
+    login_->updatePos(pos.x, pos.y);
+    login_->setOtherPlayer(login_->getPos().size());
+    for(auto& pos: login_->getPos()) {
+     auto test_object = std::make_unique<engine::object::GameObject>();
+    // 添加组件
+    test_object->addComponent<engine::component::TransformComponent>(glm::vec2(pos.x, pos.y)); 
+    test_object->addComponent<engine::component::SpriteComponent>("assets/textures/Props/big-crate.png", context_.getResourceManager());
+    addGameObject(std::move(test_object));
+    }
+
 }
 
 void GameScene::TestCollisionPairs()
