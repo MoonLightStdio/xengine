@@ -1,0 +1,10 @@
+^C:\USERS\PANJUXIU\DESKTOP\C++\XENGINE\SRC\IO\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/panjuxiu/Desktop/c++/xengine/src/io -BC:/Users/panjuxiu/Desktop/c++/xengine/src/io/build --check-stamp-file C:/Users/panjuxiu/Desktop/c++/xengine/src/io/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

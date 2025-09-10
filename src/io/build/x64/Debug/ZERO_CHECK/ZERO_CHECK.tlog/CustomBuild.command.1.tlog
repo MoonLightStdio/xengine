@@ -1,0 +1,10 @@
+^C:\USERS\PANJUXIU\DESKTOP\C++\XENGINE\SRC\IO\BUILD\CMAKEFILES\EA1F6DD86EE143F6E075B81A9E885E69\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/panjuxiu/Desktop/c++/xengine/src/io -BC:/Users/panjuxiu/Desktop/c++/xengine/src/io/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/panjuxiu/Desktop/c++/xengine/src/io/build/xengine.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

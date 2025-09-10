@@ -1,9 +1,10 @@
-#include "engine/core/game.h"
-#include "spdlog/spdlog.h"
-int main(){
-    spdlog::set_level(spdlog::level::trace); // 设置spdlog的日志级别为trace
-    spdlog::warn("this is list branch");
-    engine::core::Game game;
-    game.run();
+#include "engine/core/game_app.h"
+#include <spdlog/spdlog.h>
 
+int main(int /* argc */, char* /* argv */[]) {
+    // spdlog::set_level(spdlog::level::debug);
+
+    engine::core::GameApp app;
+    app.run();
+    return 0;
 }

@@ -1,117 +1,103 @@
 #include "resource_manager.h"
-#include "SDL3/SDL.h"
-#include "SDL3_image/SDL_image.h"
-#include "SDL3_ttf/SDL_ttf.h"
-#include "SDL3_mixer/SDL_mixer.h"
-#include "audio_manager.h"
 #include "texture_manager.h"
-#include "font_manager.h"
-#include "spdlog/spdlog.h"
+#include "audio_manager.h"
+#include "font_manager.h" 
+#include <SDL3_mixer/SDL_mixer.h>
+#include <SDL3_ttf/SDL_ttf.h> 
+#include <glm/glm.hpp>
+#include <spdlog/spdlog.h>
+ 
+namespace engine::resource {
 
-namespace engine::resource
-{
+ResourceManager::~ResourceManager() = default;
 
-    ResourceManager::ResourceManager(SDL_Renderer *renderer)
-    {
-        texture_manager_ = std::make_unique<TextureManager>(renderer);
-        audio_manager_ = std::make_unique<AudioManager>();
-        font_manager_ = std::make_unique<FontManager>();
-        spdlog::info("ResourceManager created");
-    }
+ResourceManager::ResourceManager(SDL_Renderer* renderer) {
+    // --- 初始化各个子系统 --- (如果出现错误会抛出异常，由上层捕获)
+    texture_manager_ = std::make_unique<TextureManager>(renderer);
+    audio_manager_ = std::make_unique<AudioManager>();
+    font_manager_ = std::make_unique<FontManager>();
 
-    ResourceManager::~ResourceManager(){
-        clearTexture();
-        clearMusic();
-        clearSound();
-        clearFont();
-    }
-
-    SDL_Texture *ResourceManager::GetTexture(const char *path)
-    {
-        return texture_manager_->getTexture(path);
-    }
-
-    SDL_Texture *ResourceManager::loadTexture(const char *path)
-    {
-        return texture_manager_->loadTexture(path);
-    }
-
-    glm::vec2 ResourceManager::getTextureSize(const char *path)
-    {
-        return texture_manager_->getTextureSize(path);
-    }
-
-    void ResourceManager::unloadTexture(const char *path)
-    {
-        texture_manager_->unloadTexture(path);
-    }
-    void ResourceManager::clearTexture()
-    {
-        texture_manager_->clearTextures();
-    }
-
-    Mix_Music *ResourceManager::GetMusic(const char *path)
-    {
-        return audio_manager_->getMusic(path);
-    }
-
-    Mix_Music *ResourceManager::loadMusic(const char *path)
-    {
-        return audio_manager_->loadMusic(path);
-    }
-
-    void ResourceManager::unloadMusic(const char *path)
-    {
-        audio_manager_->unloadMusic(path);
-    }
-
-    void ResourceManager::clearMusic()
-    {
-        audio_manager_->clearMusics();
-    }
-
-    Mix_Chunk *ResourceManager::GetSound(const char *path)
-    {
-        return audio_manager_->getChunk(path);
-    }
-    Mix_Chunk *ResourceManager::loadSound(const char *path)
-    {
-        return audio_manager_->loadChunk(path);
-    }
-
-    void ResourceManager::unloadSound(const char *path)
-    {
-        audio_manager_->unloadChunk(path);
-    }
-
-    void ResourceManager::clearSound()
-    {
-        audio_manager_->clearChunks();
-    }
-
-    TTF_Font *ResourceManager::GetFont(const char *path,int size)
-    {
-        return font_manager_->getFont(path,size);
-    }
-    TTF_Font *ResourceManager::loadFont(const char *path,int size)
-    {
-        return font_manager_->loadFont(path,size);
-    }
-
-    void ResourceManager::unloadFont(const char *path,int size)
-    {
-        font_manager_->unloadFont(path,size);
-    }
-    void ResourceManager::clearFont()
-    {
-        font_manager_->clearFonts();
-
-    }
-    void ResourceManager::resourceClear()
-    {
-        clearTexture();
-        clearMusic();
-        clearSound();
-        clearFont();
-    }
+    spdlog::trace("ResourceManager 构造成功。");
+    // RAII: 构造成功即代表资源管理器可以正常工作，无需再初始化，无需检查指针是否为空
 }
+
+void ResourceManager::clear() {
+    font_manager_->clearFonts();
+    audio_manager_->clearSounds();
+    texture_manager_->clearTextures();
+    spdlog::trace("ResourceManager 中的资源通过 clear() 清空。");
+}
+
+// --- 纹理接口实现 ---
+SDL_Texture* ResourceManager::loadTexture(const std::string& file_path) {
+    // 构造函数已经确保了 texture_manager_ 不为空，因此不需要再进行if检查，以免性能浪费
+    return texture_manager_->loadTexture(file_path);
+}
+
+SDL_Texture* ResourceManager::getTexture(const std::string& file_path) {
+    return texture_manager_->getTexture(file_path);
+}
+
+glm::vec2 ResourceManager::getTextureSize(const std::string& file_path) {
+    return texture_manager_->getTextureSize(file_path);
+}
+
+void ResourceManager::unloadTexture(const std::string& file_path) {
+    texture_manager_->unloadTexture(file_path);
+}
+
+void ResourceManager::clearTextures() {
+    texture_manager_->clearTextures();
+}
+
+// --- 音频接口实现 ---
+Mix_Chunk* ResourceManager::loadSound(const std::string& file_path) {
+    return audio_manager_->loadSound(file_path);
+}
+
+Mix_Chunk* ResourceManager::getSound(const std::string& file_path) {
+    return audio_manager_->getSound(file_path);
+}
+
+void ResourceManager::unloadSound(const std::string& file_path) {
+    audio_manager_->unloadSound(file_path);
+}
+
+void ResourceManager::clearSounds() {
+    audio_manager_->clearSounds();
+}
+
+Mix_Music* ResourceManager::loadMusic(const std::string& file_path) {
+    return audio_manager_->loadMusic(file_path);
+}
+
+Mix_Music* ResourceManager::getMusic(const std::string& file_path) {
+    return audio_manager_->getMusic(file_path);
+}
+
+void ResourceManager::unloadMusic(const std::string& file_path) {
+    audio_manager_->unloadMusic(file_path);
+}
+
+void ResourceManager::clearMusic() {
+    audio_manager_->clearMusic();
+}
+
+// --- 字体接口实现 ---
+TTF_Font* ResourceManager::loadFont(const std::string& file_path, int point_size) {
+    return font_manager_->loadFont(file_path, point_size);
+}
+
+TTF_Font* ResourceManager::getFont(const std::string& file_path, int point_size) {
+    return font_manager_->getFont(file_path, point_size);
+}
+
+void ResourceManager::unloadFont(const std::string& file_path, int point_size) {
+    font_manager_->unloadFont(file_path, point_size);
+}
+
+void ResourceManager::clearFonts() {
+    font_manager_->clearFonts();
+}
+
+} // namespace engine::resource
