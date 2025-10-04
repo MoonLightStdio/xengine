@@ -32,6 +32,11 @@ src/engine/component/physics_component.cpp
 src/engine/physics/physics_engine.cpp
 src/engine/physics/collision.cpp
 src/engine/component/collider_component.cpp
+src/game/component/player_component.cpp
+src/game/component/state/idle_state.cpp
+                src/game/component/state/walk_state.cpp
+                src/game/component/state/jump_state.cpp
+                src/game/component/state/fall_state.cpp
 )
 #add_executable(xengine main2.cpp)
 # 指定目标的头文件目录
