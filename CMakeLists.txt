@@ -27,6 +27,7 @@ src/engine/scene/scene_manager.cpp
 src/engine/scene/scene.cpp
 src/engine/scene/level_loader.cpp
 src/engine/component/tilelayer_component.cpp
+src/engine/component/health_component.cpp
 src/engine/component/parallax_component.cpp
 src/engine/component/physics_component.cpp
 src/engine/physics/physics_engine.cpp
@@ -37,7 +38,13 @@ src/game/component/state/idle_state.cpp
                 src/game/component/state/walk_state.cpp
                 src/game/component/state/jump_state.cpp
                 src/game/component/state/fall_state.cpp
-)
+                src/game/component/state/player_state.cpp
+                src/game/component/state/hurt_state.cpp
+                src/game/component/state/dead_state.cpp
+                src/engine/component/animation_component.cpp
+                src/engine/render/animation.cpp
+                
+                )
 #add_executable(xengine main2.cpp)
 # 指定目标的头文件目录
 target_include_directories(xengine PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
